@@ -1,32 +1,73 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.6"
+    alias(libs.plugins.fabric.loom)
 }
 
-val archivesBaseName = "mahiro-addon"
-val mavenGroup = "com.mahiro.addon"
+val archivesBaseName = providers.gradleProperty("archive_base_name").get()
+val mavenGroup = providers.gradleProperty("maven_group").get()
 
 base {
     archivesName = archivesBaseName
-    version = "1.0.0"
+    version = libs.versions.mod.version.get()
     group = mavenGroup
 }
 
 repositories {
     maven {
-        name = "meteor-maven"
+        name = "meteor-releases"
         url = uri("https://maven.meteordev.org/releases")
+    }
+    maven {
+        name = "meteor-snapshots"
+        url = uri("https://maven.meteordev.org/snapshots")
     }
     mavenCentral()
     maven(url = "https://maven.fabricmc.net/")
+}
+
+dependencies {
+    // Fabric
+    minecraft(libs.minecraft)
+    implementation(libs.fabric.loader)
+
+    // Meteor - 1.21.11 build
+    implementation(libs.meteor.client)
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.versions.jdk.get().toInt()))
+    }
+}
+
+fun toMinecraftCompat(version: String): String {
+    val stable = Regex("""^(\d{2})\.([1-9]\d*)(?:\.(\d+))?$""")
+
+    stable.matchEntire(version)?.let {
+        val (year, drop, _) = it.destructured
+        return "~$year.$drop"
+    }
+
+    val pre = Regex("""^(\d{2})\.([1-9]\d*)-pre[-.](\d+)$""")
+    pre.matchEntire(version)?.let {
+        return version.replace("-pre-", "-pre.")
+    }
+
+    val rc = Regex("""^(\d{2})\.([1-9]\d*)-rc[-.](\d+)$""")
+    rc.matchEntire(version)?.let {
+        return version.replace("-rc-", "-rc.")
+    }
+
+    return version
 }
 
 tasks {
     processResources {
         val propertyMap = mapOf(
             "version" to project.version,
-            "minecraft_version" to "~1.21.11",
-            "jdk_version" to "21",
+            "minecraft_version" to toMinecraftCompat(libs.versions.minecraft.get()),
+            "jdk_version" to libs.versions.jdk.get(),
         )
+
         inputs.properties(propertyMap)
         filesMatching("fabric.mod.json") {
             expand(propertyMap)
@@ -34,8 +75,10 @@ tasks {
     }
 
     jar {
+        inputs.property("archivesName", archivesBaseName)
         val licenseName = "LICENSE_$archivesBaseName"
-        from("src/main/resources/LICENSE") {
+
+        from("LICENSE") {
             rename("LICENSE", licenseName)
         }
     }
