@@ -2,7 +2,7 @@ pluginManagement {
     repositories {
         maven {
             name = "Fabric"
-            url = uri("https://maven.fabricmc.net/release/")
+            url = uri("https://maven.fabricmc.net/")
         }
         maven {
             name = "Maven Central"
@@ -13,7 +13,7 @@ pluginManagement {
 }
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.7"
+    id("net.fabricmc.fabric-loom") version "1.6"
 }
 
 val archivesBaseName = "mahiro-addon"
@@ -31,7 +31,7 @@ repositories {
         url = uri("https://maven.meteordev.org/releases")
     }
     mavenCentral()
-    maven(url = "https://maven.fabricmc.net/release/")
+    maven(url = "https://maven.fabricmc.net/")
 }
 
 tasks {
