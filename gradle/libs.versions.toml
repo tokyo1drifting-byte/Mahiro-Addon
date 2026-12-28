@@ -7,7 +7,7 @@ minecraft = "1.21.11"
 fabric-loader = "0.16.5"
 
 # Loom (https://github.com/FabricMC/fabric-loom)
-loom = "1.7"
+loom = "1.7-SNAPSHOT"
 
 # Meteor (https://github.com/MeteorDevelopment/meteor-client/)
 meteor = "26.3-SNAPSHOT"
