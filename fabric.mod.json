@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "name": "Mahiro Addon",
+  "id": "mahiro-addon",
+  "version": "1.0.0",
+  "description": "A Meteor Client addon inspired by Mahiro Oyama from Onimai. Contains combat, movement, and visual modules.",
+  "authors": [
+    "Mahiro Addon Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/mahiro-addon",
+    "issues": "https://github.com/mahiro-addon/issues",
+    "sources": "https://github.com/mahiro-addon"
+  },
+  "license": "GPL-3.0",
+  "icon": "assets/mahiro-addon/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mahiro.addon.MahiroAddon"
+    ],
+    "modmenu": [
+      "com.mahiro.addon.integration.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.2",
+    "metor-client": "*"
+  },
+  "custom": {
+    "meteordevelopment:modmenu_name": "Mahiro Addon",
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://github.com/mahiro-addon"
+      }
+    }
+  }
+}

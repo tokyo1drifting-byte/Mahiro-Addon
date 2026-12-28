@@ -1,0 +1,111 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = 'https://maven.fabricmc.net/' }
+    }
+    dependencies {
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0'
+        classpath 'net.fabricmc:loom:1.7.10'
+    }
+}
+
+plugins {
+    id 'net.fabricmc.loom' version '1.7.10'
+    id 'maven-publish'
+    id 'org.jetbrains.kotlin.jvm' version '2.0.0'
+}
+
+archivesBaseName = 'mahiro-addon'
+version = '1.0.0'
+group = 'com.mahiro'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.meteordev.com/releases' }
+    maven { url = 'https://maven.loongping.io/releases' }
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings loom.officialMojangMappings()
+    
+    modImplementation "com.meteordev:meteor-client:1.21.11-86"
+    include "com.meteordev:meteor-client:1.21.11-86"
+    
+    modImplementation "net.fabricmc:fabric-api:0.141.7+1.21.11"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+loom {
+    runs {
+        client {
+            client()
+        }
+    }
+}
+
+processing {
+    incremental true
+    hideGenerationWarnings false
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        jvmTarget = '21'
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    archiveClassifier = 'all'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            groupId = 'com.mahiro'
+            artifactId = 'mahiro-addon'
+            version = project.version
+            
+            pom {
+                name = 'Mahiro Addon'
+                description = 'A Meteor Client addon inspired by Mahiro Oyama from Onimai'
+                url = 'https://github.com/mahiro-addon'
+                
+                licenses {
+                    license {
+                        name = 'GNU General Public License v3.0'
+                        url = 'https://www.gnu.org/licenses/gpl-3.0.html'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'mahiro'
+                        name = 'Mahiro Addon Team'
+                    }
+                }
+            }
+        }
+    }
+}
