@@ -6,7 +6,7 @@ buildscript {
     }
     dependencies {
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0'
-        classpath 'net.fabricmc:loom:1.7.10'
+        classpath 'net.fabricmc:fabric-loom:1.7.10'
     }
 }
 
@@ -31,6 +31,7 @@ dependencies {
     minecraft "com.mojang:minecraft:1.21.11"
     mappings loom.officialMojangMappings()
     
+    // Use the official open-source Meteor Client
     modImplementation "com.meteordev:meteor-client:1.21.11-86"
     include "com.meteordev:meteor-client:1.21.11-86"
     
@@ -90,7 +91,7 @@ publishing {
             pom {
                 name = 'Mahiro Addon'
                 description = 'A Meteor Client addon inspired by Mahiro Oyama from Onimai'
-                url = 'https://github.com/mahiro-addon'
+                url = 'https://github.com/tokyo1drifting-byte/Mahiro-Addon'
                 
                 licenses {
                     license {
